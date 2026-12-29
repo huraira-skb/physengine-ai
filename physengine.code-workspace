@@ -1,0 +1,26 @@
+{
+  "folders": [{"path": "."}],
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.exclude": {"**/__pycache__": true, "**/.venv": true},
+    "python.testing.unittestEnabled": true,
+    "python.testing.unittestArgs": ["-v", "-s", ".", "-p", "test_api.py"]
+  },
+  "extensions": {
+    "recommendations": ["ms-vscode.cpptools", "ms-python.python", "ms-python.debugpy"]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {"label": "Build C engine", "type": "process", "command": "${command:python.interpreterPath}", "args": ["build.py"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": ["$gcc"], "group": {"kind": "build", "isDefault": true}},
+      {"label": "Run all tests", "type": "process", "command": "${command:python.interpreterPath}", "args": ["build.py", "--test"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": ["$gcc"], "group": {"kind": "test", "isDefault": true}},
+      {"label": "Start dashboard", "type": "process", "command": "${command:python.interpreterPath}", "args": ["-m", "uvicorn", "app:app", "--host", "127.0.0.1", "--port", "8000"], "options": {"cwd": "${workspaceFolder}"}, "dependsOn": ["Build C engine"], "problemMatcher": []}
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {"name": "Debug local dashboard", "type": "debugpy", "request": "launch", "module": "uvicorn", "args": ["app:app", "--host", "127.0.0.1", "--port", "8000"], "cwd": "${workspaceFolder}", "preLaunchTask": "Build C engine", "console": "integratedTerminal"}
+    ]
+  }
+}
